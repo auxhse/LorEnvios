@@ -22,6 +22,34 @@ footer .rights{flex-basis:100%;max-width:none;text-align:center}
 footer .nit{flex-basis:100%;text-align:center}
 .wa-float{transition:opacity .2s}
 .wa-float.oculto{opacity:0;pointer-events:none}
+.vacantes{padding:4rem 0;background:var(--bg);color:var(--ink)}
+.vacantes-head{max-width:680px;margin:0 auto 2rem;text-align:center}
+.vacantes-head p{margin-top:.8rem;color:var(--muted)}
+.vacantes-title-note{display:block;margin-top:.5rem;color:var(--muted);font:500 .95rem/1.4 var(--body);letter-spacing:0}
+.vacantes-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1.25rem}
+.vacante-card{display:flex;flex-direction:column;align-items:flex-start;padding:1.6rem;background:var(--surface);border:1px solid var(--line);border-top:5px solid var(--brand);border-radius:8px}
+.vacante-tag{margin-bottom:.75rem;color:var(--brand);font-size:.78rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase}
+.vacante-card h3{margin-bottom:.6rem;font-size:1.8rem}
+.vacante-card p{color:var(--muted)}
+.vacante-card h4{margin:1.2rem 0 .4rem;color:var(--ink);font-size:1rem}
+.vacante-card ul{margin:0 0 1.4rem;padding-left:1.25rem;color:var(--muted)}
+.vacante-actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.65rem;width:100%;margin-top:auto;padding-top:1.4rem}
+.vacante-actions .btn,.vacante-card .vacante-secondary{display:flex;align-items:center;justify-content:center;min-height:42px;padding:.4rem .5rem;font-size:.88rem;line-height:1.2;text-align:center}
+.vacante-actions .btn{margin:0}
+.vacante-actions .btn.wa{background:var(--brand);border-color:var(--brand);color:#fff}
+.vacante-actions .btn.wa:hover{filter:brightness(1.1)}
+.vacante-card .vacante-secondary{border:1px solid #A9C0FF;border-radius:4px;background:#fff;color:#1034A6;text-decoration:none;font-weight:600}
+.vacante-card .vacante-secondary:hover{background:#EAF0FF}
+.vacante-note{margin-top:1.5rem;color:var(--muted);font-size:.9rem;text-align:center}
+.vacante-contact{margin-top:1rem;color:var(--muted);text-align:center}
+.vacante-contact a{color:var(--brand)}
+@media(max-width:620px){.vacantes{padding:3rem 0}.vacantes-grid{grid-template-columns:1fr}.vacante-card{padding:1.25rem}}
+@media(max-width:380px){.vacante-actions{grid-template-columns:1fr}}
+.vacantes-callout{padding:1.25rem 0;background:#EAF0FF;color:#0B1B4A;border-bottom:1px solid #D3DBEF}
+.vacantes-callout .wrap{display:flex;align-items:center;justify-content:space-between;gap:1rem}
+.vacantes-callout p{font-weight:600}
+.vacantes-callout .btn{flex:none;margin:0;background:#1034A6;border-color:#1034A6;color:#fff}
+@media(max-width:620px){.vacantes-callout .wrap{align-items:stretch;flex-direction:column;text-align:center}.vacantes-callout .btn{align-self:center}}
 </style>
 </head>
 <body class="p-contacto">
@@ -42,6 +70,12 @@ footer .nit{flex-basis:100%;text-align:center}
 </header>
 
 <main>
+  <aside class="vacantes-callout" aria-label="Vacantes disponibles">
+    <div class="wrap">
+      <p>¿Buscas trabajo? Conoce nuestras vacantes disponibles.</p>
+      <a class="btn" href="#vacantes">Ver vacantes <span aria-hidden="true">↓</span></a>
+    </div>
+  </aside>
   <section id="contacto" class="contact solo">
     <div class="wrap contact-grid">
       <div>
@@ -65,6 +99,50 @@ footer .nit{flex-basis:100%;text-align:center}
         <!-- Cuando tenga el horario, quite las marcas de comentario de la línea siguiente:
         <div><dt>Horario</dt><dd>[Escriba aquí el horario de atención]</dd></div> -->
       </dl>
+    </div>
+  </section>
+  <section id="vacantes" class="vacantes" aria-labelledby="vacantes-title">
+    <div class="wrap">
+      <div class="vacantes-head">
+        <p class="vacante-tag">Trabaja con nosotros</p>
+        <h2 id="vacantes-title" class="h2">Oportunidades laborales <span class="vacantes-title-note">(Envía tu hoja de vida al correo indicado en cada vacante)</span></h2>
+        <p>Conoce las vacantes y contáctanos para postularte.</p>
+      </div>
+      <div class="vacantes-grid">
+        <article class="vacante-card">
+          <span class="vacante-tag">Vacante disponible</span>
+          <h3>Conductor</h3>
+          <p>Apoya la movilización y entrega segura de mercancía en las rutas asignadas.</p>
+          <h4>Requisitos</h4>
+          <ul>
+            <li>Licencia de conducción vigente, categoría C2.</li>
+            <li>No tener comparendos ni multas pendientes.</li>
+            <li>Experiencia mínima de 1 año en cargos relacionados.</li>
+            <li>Disponibilidad para viajar.</li>
+            <li>Conocimiento de direcciones.</li>
+          </ul>
+          <div class="vacante-actions">
+            <a class="btn wa" href="https://wa.me/573188432041?text=Hola%2C%20quiero%20postularme%20a%20la%20vacante%20de%20Conductor." target="_blank" rel="noopener">Postularme por WhatsApp</a>
+            <a class="vacante-secondary" href="mailto:selecciontalentohumano.lor@gmail.com?subject=Postulaci%C3%B3n%20-%20Vacante%20Conductor">Correo</a>
+          </div>
+        </article>
+        <article class="vacante-card">
+          <span class="vacante-tag">Vacante disponible</span>
+          <h3>Auxiliar de cargue y descargue</h3>
+          <p>Apoya las labores de cargue, descargue y organización de mercancía.</p>
+          <h4>Requisitos</h4>
+          <ul>
+            <li>Manejo de aplicativos móviles.</li>
+            <li>Mínimo bachiller.</li>
+            <li>Experiencia mínima de 6 meses en cargos relacionados.</li>
+          </ul>
+          <div class="vacante-actions">
+            <a class="btn wa" href="https://wa.me/573188432041?text=Hola%2C%20quiero%20postularme%20a%20la%20vacante%20de%20Auxiliar%20de%20cargue%20y%20descargue." target="_blank" rel="noopener">Postularme por WhatsApp</a>
+            <a class="vacante-secondary" href="mailto:selecciontalentohumano.lor@gmail.com?subject=Postulaci%C3%B3n%20-%20Auxiliar%20de%20cargue%20y%20descargue">Correo</a>
+          </div>
+        </article>
+      </div>
+      <p class="vacante-contact">¿Tienes preguntas? Escríbenos al <a href="https://wa.me/573188432041" target="_blank" rel="noopener">WhatsApp +57 318 843 2041</a> o al correo <a href="mailto:selecciontalentohumano.lor@gmail.com">selecciontalentohumano.lor@gmail.com</a>.</p>
     </div>
   </section>
 </main>
