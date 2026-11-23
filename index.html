@@ -46,6 +46,14 @@ footer .nit{flex-basis:100%;text-align:center}
 .route-stops li{position:relative;padding-top:1.55rem;font-weight:600}
 .route-stops li::before{position:absolute;top:0;left:50%;width:1.1rem;height:1.1rem;transform:translateX(-50%);border:3px solid #fff;border-radius:50%;background:var(--accent);content:""}
 @media(max-width:620px){.route-banner{min-height:390px;padding:3.5rem 0;background-position:48% center}.route-banner .route-copy{max-width:28ch}.route-stops{grid-template-columns:repeat(3,minmax(0,1fr));row-gap:1.3rem}.route-stops::before{display:none}.route-stops li{font-size:.95rem}}
+
+.home-vacantes-preview{padding:1rem 0;background:#1034A6;color:#fff;border-bottom:1px solid #0B287F}
+.home-vacantes-preview .wrap{display:flex;align-items:center;justify-content:center;gap:.45rem 1rem;flex-wrap:wrap;text-align:center}
+.home-vacantes-preview p{margin:0;font:600 1.12rem/1.5 var(--body)}
+.home-vacantes-preview .preview-label{color:#FFB400;font-weight:700}
+.home-vacantes-preview a{display:inline-flex;align-items:center;gap:.4rem;padding:.45rem .8rem;border:1px solid #fff;border-radius:4px;background:#fff;color:#1034A6;font-weight:700;text-decoration:none;transition:background .15s,color .15s}
+.home-vacantes-preview a:hover,.home-vacantes-preview a:focus-visible{background:#FFB400;border-color:#FFB400;color:#0A1F5C}
+@media(max-width:620px){.home-vacantes-preview .wrap{flex-direction:column;gap:.65rem}}
 </style>
 </head>
 <body class="p-inicio">
@@ -85,6 +93,13 @@ footer .nit{flex-basis:100%;text-align:center}
   </div>
 
   <div class="slant" aria-hidden="true" style="--fill:var(--bg)"></div>
+
+  <section class="home-vacantes-preview" aria-labelledby="home-vacantes-title">
+    <div class="wrap">
+      <p id="home-vacantes-title"><span class="preview-label">¿Buscas trabajo?</span> Conoce nuestras vacantes para conductor y auxiliar.</p>
+      <a href="contacto.html#vacantes">Ver vacantes <span aria-hidden="true">→</span></a>
+    </div>
+  </section>
 
   <section class="stats">
     <div class="wrap" style="grid-template-columns:repeat(auto-fit,minmax(150px,1fr))">
