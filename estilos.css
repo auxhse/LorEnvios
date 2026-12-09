@@ -164,7 +164,7 @@ nav a[aria-current="page"]{opacity:1;border-bottom-color:#fff}
 footer{background:#0A1F5C}
 .hero{background:var(--stripes),radial-gradient(900px 420px at 85% 0,rgba(255,255,255,.2),transparent 60%),linear-gradient(160deg,#1034A6 40%,#0A2480)}
 body.p-nosotros .page-hero{background:var(--stripes),radial-gradient(800px 300px at 90% 0,rgba(255,255,255,.15),transparent 60%),linear-gradient(160deg,#1034A6 25%,#071A5E)}
-body.p-servicios .page-hero{background:var(--stripes),radial-gradient(800px 320px at 12% 120%,rgba(255,255,255,.22),transparent 60%),linear-gradient(160deg,#1034A6 30%,#2E7BEF)}
+body.p-servicios .page-hero{background:var(--stripes),radial-gradient(800px 320px at 12% 120%,rgba(255,255,255,.12),transparent 60%),linear-gradient(160deg,#1034A6 25%,#071A5E)}
 body.p-operaciones .page-hero{background:var(--stripes),radial-gradient(800px 300px at 90% 0,rgba(255,255,255,.18),transparent 60%),linear-gradient(160deg,#1034A6 30%,#0F7C9A)}
 body.p-sst .page-hero{background:var(--stripes),radial-gradient(800px 300px at 85% 0,rgba(255,255,255,.18),transparent 60%),linear-gradient(160deg,#1034A6 35%,#0B3A8F)}
 .s-tint{background:var(--surface)}
@@ -413,7 +413,7 @@ body.p-servicios .page-hero{padding-block:3rem}
 .p-servicios .page-hero h1{max-width:16ch}
 .service-offerings{padding-block:3.5rem}
 .service-section-head{display:flex;align-items:end;justify-content:space-between;gap:2rem;margin-bottom:1.6rem}
-.service-section-head h2,.service-fleet-copy h2,.service-cta h2{margin-top:.55rem;font-size:clamp(2rem,4vw,2.8rem)}
+.service-section-head h2,.service-fleet-copy h2{margin-top:.55rem;font-size:clamp(2rem,4vw,2.8rem)}
 .service-section-head>p{max-width:38ch;color:var(--muted)}
 .services.services-cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem;border:0}
 .services-cards .service{display:flex;min-height:208px;flex-direction:column;align-items:flex-start;gap:.8rem;margin:0;padding:1.3rem 1.4rem;border:1px solid var(--line);border-top:4px solid var(--brand);border-radius:8px;background:var(--bg);transition:transform .2s,border-color .2s,box-shadow .2s}
@@ -432,20 +432,11 @@ body.p-servicios .page-hero{padding-block:3rem}
 .service-fleet-facts div{display:flex;flex-direction:column;gap:.2rem}
 .service-fleet-facts strong{color:var(--blue);font:800 1.7rem/1 var(--head)}
 .service-fleet-facts span{color:var(--muted);font-size:.82rem;line-height:1.25}
-.service-process{padding-block:3rem}
-.service-process .service-section-head{margin-bottom:2rem}
-.service-process .steps-wrap{padding-top:2rem}
-.service-cta{padding-block:2.4rem;background:var(--brand);color:#fff}
-.service-cta .wrap{display:flex;align-items:center;justify-content:space-between;gap:1.5rem}
-.service-cta .service-kicker{color:var(--accent)}
-.service-cta .btn{flex:none}
 @media(max-width:700px){
   .service-section-head{align-items:flex-start;flex-direction:column;gap:.8rem}
   .services.services-cards{grid-template-columns:1fr}
   .services-cards .service{min-height:0}
   .service-fleet-card{grid-template-columns:1fr}
   .service-fleet-photo{height:auto;min-height:0;aspect-ratio:16/9}
-  .service-process .steps-wrap{padding-top:0}
-  .service-cta .wrap{align-items:flex-start;flex-direction:column}
 }
 @media(max-width:420px){.service-fleet-facts{grid-template-columns:repeat(2,minmax(0,1fr))}}
