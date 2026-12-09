@@ -175,13 +175,34 @@ body.p-sst .page-hero{background:var(--stripes),radial-gradient(800px 300px at 8
 .sst-documents{padding-top:1rem}
 .document-group-title{margin:2rem 0 1rem}
 .document-list{margin:0;padding:0;list-style:none;border-top:1px solid var(--line)}
-.document-list li{display:flex;justify-content:space-between;align-items:center;gap:1rem;padding:1rem 0;border-bottom:1px solid var(--line)}
+.document-list li{display:grid;grid-template-columns:2.6rem minmax(0,1fr) auto;align-items:center;gap:1rem;padding:1rem 0;border-bottom:1px solid var(--line)}
 .document-list li div{display:grid;gap:.2rem}
-.document-list li span{color:var(--muted);font-size:.92rem}
+.document-list li div span{color:var(--muted);font-size:.92rem}
+.document-icon{display:grid;place-items:center;width:2.6rem;height:2.6rem;border:1px solid rgba(255,180,0,.45);border-radius:8px;background:rgba(255,180,0,.15);color:var(--ink);font-size:.64rem;font-weight:800;letter-spacing:.03em}
 .document-btn{flex:none;padding:.55rem 1rem;border-color:var(--brand);color:var(--brand)}
 .document-btn:hover{background:var(--brand);color:#fff}
 .tag{display:inline-flex;align-self:flex-start;padding:.3rem .7rem;border-radius:999px;background:#0F7C9A;color:#fff;font-size:.72rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase}
-@media(max-width:600px){.document-list li{align-items:flex-start;flex-direction:column}.document-btn{align-self:flex-start}}
+.sst-hero-content{display:grid;grid-template-columns:minmax(0,1fr) 9.5rem;grid-template-areas:"eyebrow helmet" "title helmet" "description helmet";align-items:center;gap:.45rem 2rem}
+.sst-eyebrow{grid-area:eyebrow;display:block;margin-bottom:.2rem;color:var(--accent);font-size:.78rem;font-weight:700;letter-spacing:.13em;text-transform:uppercase}
+.sst-hero h1{grid-area:title;max-width:20ch}
+.sst-hero h1::after{display:block;width:3.5rem;height:4px;margin-top:1rem;border-radius:4px;background:var(--accent);content:""}
+.sst-hero p{grid-area:description}
+.sst-helmet-art{position:relative;grid-area:helmet;justify-self:end;width:9.5rem;aspect-ratio:1;overflow:hidden;border:1px solid rgba(255,255,255,.6);border-radius:50%;background:rgba(255,255,255,.94);box-shadow:0 12px 30px rgba(0,0,0,.16)}
+.sst-helmet-art img{position:absolute;top:50%;left:50%;width:215%;max-width:none;height:auto;transform:translate(-50%,-50%)}
+.sst-induction-card{border-top:5px solid var(--accent)}
+@media(max-width:600px){
+  .document-list li{grid-template-columns:2.6rem minmax(0,1fr);align-items:start}
+  .document-list li>div{grid-column:2;grid-row:1}
+  .document-list li>.document-btn{grid-column:2;grid-row:2;justify-self:start;margin-top:.35rem}
+}
+@media(max-width:720px){
+  .sst-hero-content{grid-template-columns:minmax(0,1fr) 6rem;grid-template-areas:"eyebrow helmet" "title title" "description description";gap:.3rem 1rem}
+  .sst-helmet-art{width:6rem}
+}
+@media(max-width:420px){
+  .sst-hero-content{grid-template-columns:minmax(0,1fr) 5rem}
+  .sst-helmet-art{width:5rem}
+}
 
 .s-gray,#proceso{background:var(--alt)}
 .s-navy{background:var(--stripes),linear-gradient(160deg,#0A1F5C,#102A7A);color:#fff}
