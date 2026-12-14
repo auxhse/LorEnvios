@@ -15,12 +15,12 @@
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="estilos.css">
 <style>
-/* Pie de página: reglas propias para que no dependan de estilos.css */
 footer{padding:1.5rem 0 5rem}
-footer .wrap{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:.5rem 1.5rem;text-align:center}
-footer .credit{flex-basis:100%;white-space:normal;font-size:1.05rem;font-weight:600;opacity:1;text-align:center}
-footer .rights{flex-basis:100%;max-width:none;text-align:center}
-footer .nit{flex-basis:100%;text-align:center}
+footer .wrap{display:grid;grid-template-columns:1fr;gap:1.25rem;text-align:center}
+footer .footer-meta{display:flex;justify-content:space-between;gap:.75rem 1.5rem;padding-bottom:1rem;border-bottom:1px solid rgba(255,255,255,.25)}
+footer .regulation{max-width:850px;margin:0 auto;font-size:.82rem;line-height:1.55}
+footer .regulation p{margin:.35rem 0 0}
+@media(max-width:620px){footer .footer-meta{justify-content:center}}
 .wa-float{transition:opacity .2s}
 .wa-float.oculto{opacity:0;pointer-events:none}
 .vacantes{padding:4rem 0;background:var(--bg);color:var(--ink)}
@@ -43,7 +43,7 @@ footer .nit{flex-basis:100%;text-align:center}
 .vacante-card .vacante-secondary:hover{background:#EAF0FF}
 .vacante-note{margin-top:1.5rem;color:var(--muted);font-size:.9rem;text-align:center}
 .vacante-contact{margin-top:1rem;color:var(--muted);text-align:center}
-.vacante-contact a{color:var(--brand)}
+.vacante-contact a{color:#5B7FE6}
 @media(max-width:620px){.vacantes{padding:3rem 0}.vacantes-grid{grid-template-columns:1fr}.vacante-card{padding:1.25rem}}
 @media(max-width:380px){.vacante-actions{grid-template-columns:1fr}}
 .vacantes-callout{padding:1.25rem 0;background:#EAF0FF;color:#0B1B4A;border-bottom:1px solid #D3DBEF}
@@ -66,6 +66,7 @@ footer .nit{flex-basis:100%;text-align:center}
       <a href="sst.html">SST</a>
       <a href="contacto.html" aria-current="page">Contacto</a>
     </nav>
+    <img class="vigilado-logo" src="Logo-Vigilado-SuperTransporte_blanco_.png" alt="Vigilado por la Superintendencia de Transporte" width="187" height="66">
     <button class="menu-btn" type="button" aria-expanded="false" aria-controls="menu" aria-label="Abrir menú"><span></span><span></span><span></span></button>
   </div>
 </header>
@@ -97,8 +98,6 @@ footer .nit{flex-basis:100%;text-align:center}
         <div><dt>WhatsApp</dt><dd><a href="https://wa.me/573184936998" target="_blank" rel="noopener">+57 318 493 6998</a><br><a href="https://wa.me/573115339727" target="_blank" rel="noopener">+57 311 5339727</a><br><a href="https://wa.me/573188432041" target="_blank" rel="noopener">+57 318 8432041</a></dd></div>
         <div><dt>Correo</dt><dd><a href="mailto:directoraadmon.lorenvios@gmail.com">directoraadmon.lorenvios@gmail.com</a><br><a href="mailto:directoroperativo.lorenvios@gmail.com">directoroperativo.lorenvios@gmail.com</a></dd></div>
         <div><dt>Sede y bodega</dt><dd>Calle 24B No. 23-74, barrio San Marcos<br>Villavicencio, Meta<br><a href="https://www.google.com/maps/search/?api=1&query=Calle+24B+23-74+San+Marcos+Villavicencio+Meta+Colombia" target="_blank" rel="noopener">Ver en Google Maps</a></dd></div>
-        <!-- Cuando tenga el horario, quite las marcas de comentario de la línea siguiente:
-        <div><dt>Horario</dt><dd>[Escriba aquí el horario de atención]</dd></div> -->
       </dl>
     </div>
   </section>
@@ -150,9 +149,8 @@ footer .nit{flex-basis:100%;text-align:center}
 
 <footer>
   <div class="wrap">
-    <span class="credit">By: Felipe Espejo Naffah - Aprendiz SENA</span>
-    <span class="rights">© 2026 LOR ENVIOS S.A.S. Todos los derechos reservados.</span>
-    <span class="nit">NIT 901433939-7</span>
+    <div class="footer-meta"><span>© 2026 LOR ENVIOS S.A.S. Todos los derechos reservados.</span><span>NIT 901.433.939-7</span></div>
+    <div class="regulation"><strong>Villavicencio, Meta – Colombia</strong><p>Empresa de transporte terrestre automotor de carga habilitada por el Ministerio de Transporte mediante <strong>Resolución No. 20213040000175 del 04 de enero de 2021</strong>. Sujeta a inspección, vigilancia y control de la <strong>Superintendencia de Transporte</strong>.</p></div>
   </div>
 </footer>
 

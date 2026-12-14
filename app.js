@@ -1,9 +1,6 @@
-/* ====== CONFIGURACIÓN DE WHATSAPP (solo cambie estas dos líneas) ====== */
-const WA_NUMBER = "573115339727"; /* 57 + celular de 10 dígitos, sin +, sin espacios */
+const WA_NUMBER = "573184936998";
 const WA_MENSAJE = "Hola, quiero cotizar un transporte de carga con LOR ENVIOS S.A.S.";
-/* ====================================================================== */
 (function () {
-  /* Menú plegable (celular) */
   var btn = document.querySelector(".menu-btn"), nav = document.getElementById("menu");
   if (btn && nav) {
     var cerrar = function () { nav.classList.remove("open"); btn.setAttribute("aria-expanded", "false"); btn.setAttribute("aria-label", "Abrir menú"); };
@@ -15,7 +12,6 @@ const WA_MENSAJE = "Hola, quiero cotizar un transporte de carga con LOR ENVIOS S
     nav.addEventListener("click", function (e) { if (e.target.tagName === "A") cerrar(); });
     document.addEventListener("keydown", function (e) { if (e.key === "Escape") cerrar(); });
   }
-  /* Botones de WhatsApp */
   if (!/^\d{11,15}$/.test(WA_NUMBER)) return;
   var url = "https://wa.me/" + WA_NUMBER + "?text=" + encodeURIComponent(WA_MENSAJE);
   document.querySelectorAll("[data-wa]").forEach(function (a) {
@@ -24,12 +20,10 @@ const WA_MENSAJE = "Hola, quiero cotizar un transporte de carga con LOR ENVIOS S
   });
 })();
 
-/* ===== Interacción ===== */
 (function () {
   var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   var canIO = "IntersectionObserver" in window;
 
-  /* Aparecer al hacer scroll */
   if (!reduce && canIO) {
     var io = new IntersectionObserver(function (es) {
       es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } });
@@ -42,7 +36,6 @@ const WA_MENSAJE = "Hola, quiero cotizar un transporte de carga con LOR ENVIOS S
     });
   }
 
-  /* Cifras que cuentan */
   var nums = document.querySelectorAll("[data-count]");
   if (!reduce && canIO && nums.length) {
     var io2 = new IntersectionObserver(function (es) {
@@ -61,7 +54,6 @@ const WA_MENSAJE = "Hola, quiero cotizar un transporte de carga con LOR ENVIOS S
     nums.forEach(function (n) { n.textContent = (n.getAttribute("data-prefix") || "") + "0"; io2.observe(n); });
   }
 
-  /* Fotos que se amplían */
   var imgs = document.querySelectorAll(".photos img");
   if (imgs.length && window.HTMLDialogElement) {
     var d = document.createElement("dialog"); d.className = "lb";
@@ -80,7 +72,6 @@ const WA_MENSAJE = "Hola, quiero cotizar un transporte de carga con LOR ENVIOS S
     });
   }
 
-  /* Mapa de rutas */
   var nodes = document.querySelectorAll(".node"), info = document.getElementById("map-info");
   if (nodes.length && info) {
     var INFO = {
@@ -102,7 +93,6 @@ const WA_MENSAJE = "Hola, quiero cotizar un transporte de carga con LOR ENVIOS S
     if (reduce) document.querySelectorAll("animateMotion,animate").forEach(function (a) { a.remove(); });
   }
 
-  /* Formulario de cotización -> WhatsApp */
   var f = document.getElementById("cotizar-form");
   if (f) {
     f.addEventListener("submit", function (e) {
@@ -117,7 +107,6 @@ const WA_MENSAJE = "Hola, quiero cotizar un transporte de carga con LOR ENVIOS S
   }
 })();
 
-/* ===== Camión de "Cómo funciona" ===== */
 (function () {
   var w = document.querySelector(".steps-wrap");
   if (!w) return;
@@ -153,7 +142,6 @@ const WA_MENSAJE = "Hola, quiero cotizar un transporte de carga con LOR ENVIOS S
   poner();
 })();
 
-/* ===== Simulador y buscador de ciudades ===== */
 (function () {
   var svg = document.querySelector(".map-svg");
   if (!svg) return;
@@ -167,14 +155,12 @@ const WA_MENSAJE = "Hola, quiero cotizar un transporte de carga con LOR ENVIOS S
   var wa = function (txt) { return /^\d{11,15}$/.test(WA_NUMBER) ? "https://wa.me/" + WA_NUMBER + "?text=" + encodeURIComponent(txt) : "contacto.html"; };
   var abrir = function (a, url) { a.href = url; a.target = "_blank"; a.rel = "noopener"; };
 
-  /* Llegar desde el inicio con una ciudad: operaciones.html#bogota */
   var hc = (location.hash || "").slice(1);
   if (CIU[hc]) {
     var nh = svg.querySelector('.node[data-city="' + hc + '"]');
     if (nh) { nh.dispatchEvent(new Event("click")); var rr = document.getElementById("rutas"); if (rr) rr.scrollIntoView(); }
   }
 
-  /* ¿Operamos en tu ciudad? */
   var chk = document.getElementById("chk"), cm = document.getElementById("chk-msg"), cw = document.getElementById("chk-wa");
   if (chk) chk.addEventListener("input", function () {
     var v = chk.value.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().trim();
@@ -194,7 +180,6 @@ const WA_MENSAJE = "Hola, quiero cotizar un transporte de carga con LOR ENVIOS S
     }
   });
 
-  /* Simula tu ruta */
   var so = document.getElementById("sim-o"), sd = document.getElementById("sim-d"), sm = document.getElementById("sim-msg"), sb = document.getElementById("sim-wa");
   var path = document.getElementById("sim-route"), truck = document.getElementById("sim-truck"), raf = null;
   if (!so || !sd || !path) return;
