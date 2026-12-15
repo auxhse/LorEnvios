@@ -51,13 +51,26 @@ footer .regulation p{margin:.35rem 0 0}
 .vacantes-callout p{font-weight:600}
 .vacantes-callout .btn{flex:none;margin:0;background:#1034A6;border-color:#1034A6;color:#fff}
 @media(max-width:620px){.vacantes-callout .wrap{align-items:stretch;flex-direction:column;text-align:center}.vacantes-callout .btn{align-self:center}}
+.contact-channels{display:grid;gap:1.1rem;padding:1.75rem;background:var(--bg);color:var(--ink);border-radius:6px;box-shadow:0 12px 30px rgba(0,0,0,.25)}
+.channel-card{padding-bottom:1.1rem;border-bottom:1px solid var(--line)}
+.channel-card:last-child{padding-bottom:0;border-bottom:0}
+.channel-card h3{margin:0 0 .35rem;color:var(--blue);font-size:1.15rem}
+.channel-card p{margin:0 0 .55rem;color:var(--muted);font-size:.88rem;line-height:1.45}
+.channel-card a{display:block;color:var(--ink);font-weight:500;overflow-wrap:anywhere}
+.channel-card a+a{margin-top:.45rem}
+.channel-card .channel-label{display:block;margin-bottom:.2rem;color:var(--blue);font-size:.78rem;font-weight:700}
+@media(min-width:821px){
+  .p-contacto .bar{max-width:none;width:100%;justify-content:space-between;padding-inline:clamp(1.25rem,3vw,3rem)}
+  .p-contacto .logo{margin-right:0}
+  .p-contacto .vigilado-logo{margin-left:0}
+}
 </style>
 </head>
 <body class="p-contacto">
 
 <header>
   <div class="wrap bar">
-    <a class="logo" href="index.html" aria-label="LOR ENVIOS S.A.S, inicio"><img src="logo-blanco.png" alt="LOR ENVÍOS S.A.S" width="187" height="66"></a>
+    <a class="logo" href="index.html" aria-label="LOR ENVIOS S.A.S, inicio"><img src="logo-blanco (1).png" alt="LOR ENVÍOS S.A.S" width="187" height="66"></a>
     <nav id="menu" aria-label="Principal">
       <a href="index.html">Inicio</a>
       <a href="nosotros.html">Nosotros</a>
@@ -94,11 +107,32 @@ footer .regulation p{margin:.35rem 0 0}
         </form>
         </div>
       </div>
-      <dl>
-        <div><dt>WhatsApp</dt><dd><a href="https://wa.me/573184936998" target="_blank" rel="noopener">+57 318 493 6998</a><br><a href="https://wa.me/573115339727" target="_blank" rel="noopener">+57 311 5339727</a><br><a href="https://wa.me/573188432041" target="_blank" rel="noopener">+57 318 8432041</a></dd></div>
-        <div><dt>Correo</dt><dd><a href="mailto:directoraadmon.lorenvios@gmail.com">directoraadmon.lorenvios@gmail.com</a><br><a href="mailto:directoroperativo.lorenvios@gmail.com">directoroperativo.lorenvios@gmail.com</a></dd></div>
-        <div><dt>Sede y bodega</dt><dd>Calle 24B No. 23-74, barrio San Marcos<br>Villavicencio, Meta<br><a href="https://www.google.com/maps/search/?api=1&query=Calle+24B+23-74+San+Marcos+Villavicencio+Meta+Colombia" target="_blank" rel="noopener">Ver en Google Maps</a></dd></div>
-      </dl>
+      <div class="contact-channels">
+        <article class="channel-card gerencia">
+          <h3>Gerencia</h3>
+          <p>Alianzas, solicitudes especiales y temas directivos.</p>
+          <a href="mailto:gerencia.lorenvios@gmail.com">gerencia.lorenvios@gmail.com</a>
+        </article>
+        <article class="channel-card administracion">
+          <h3>Administrativo</h3>
+          <p>Facturación, documentos, pagos y asuntos administrativos.</p>
+          <a href="mailto:directoraadmon.lorenvios@gmail.com">directoraadmon.lorenvios@gmail.com</a>
+          <a href="https://wa.me/573184936998" target="_blank" rel="noopener">+57 318 493 6998</a>
+          <span class="channel-label">Auxiliar Administrativo</span>
+          <a href="mailto:auxiliaradmon.lorenvios@gmail.com">auxiliaradmon.lorenvios@gmail.com</a>
+          <a href="https://wa.me/573115339727" target="_blank" rel="noopener">+57 311 533 9727</a>
+        </article>
+        <article class="channel-card operaciones">
+          <h3>Operaciones</h3>
+          <p>Cotizaciones, rutas, cargas y seguimiento operativo.</p>
+          <a href="mailto:directoroperativo.lorenvios@gmail.com">directoroperativo.lorenvios@gmail.com</a>
+        </article>
+        <article class="channel-card location">
+          <h3>Sede y bodega</h3>
+          <p>Calle 24B No. 23-74, barrio San Marcos<br>Villavicencio, Meta</p>
+          <a href="https://www.google.com/maps/search/?api=1&query=Calle+24B+23-74+San+Marcos+Villavicencio+Meta+Colombia" target="_blank" rel="noopener">Ver en Google Maps</a>
+        </article>
+      </div>
     </div>
   </section>
   <section id="vacantes" class="vacantes" aria-labelledby="vacantes-title">
