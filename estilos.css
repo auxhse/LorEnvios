@@ -27,6 +27,11 @@ header{position:sticky;top:0;z-index:5;background:var(--road);color:var(--road-i
 .logo img{display:block;height:66px;width:auto}
 .logo small{font:600 .8rem var(--body);opacity:.7;margin-left:.4rem}
 .vigilado-logo{display:block;width:187px;min-width:187px;height:66px;object-fit:contain;margin-left:auto}
+@media (min-width:821px){
+  .bar{max-width:none;width:100%;justify-content:space-between;padding-inline:clamp(1.25rem,3vw,3rem)}
+  .logo{margin-right:0}
+  .vigilado-logo{margin-left:0}
+}
 nav{display:flex;gap:1.4rem;flex-wrap:wrap}
 nav a{text-decoration:none;font-weight:500;opacity:.85;padding:.25rem 0;border-bottom:2px solid transparent}
 nav a:hover{opacity:1;border-color:var(--signal)}
