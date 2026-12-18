@@ -1,5 +1,6 @@
 const WA_NUMBER = "573184936998";
-const WA_MENSAJE = "Hola, quiero cotizar un transporte de carga con LOR ENVIOS S.A.S.";
+const WA_ACEPTACION = "Acepto Política de Datos GE-PO-004 v4";
+const WA_MENSAJE = "Hola, quiero cotizar un transporte de carga con LOR ENVIOS S.A.S.\n\n" + WA_ACEPTACION;
 (function () {
   var btn = document.querySelector(".menu-btn"), nav = document.getElementById("menu");
   if (btn && nav) {
@@ -17,6 +18,40 @@ const WA_MENSAJE = "Hola, quiero cotizar un transporte de carga con LOR ENVIOS S
   document.querySelectorAll("[data-wa]").forEach(function (a) {
     a.href = url; a.target = "_blank"; a.rel = "noopener";
     if (a.hasAttribute("data-wa-text")) a.textContent = "+" + WA_NUMBER.replace(/^(\d{2})(\d{3})(\d{3})(\d+)$/, "$1 $2 $3 $4");
+    if (a.classList.contains("wa-float")) {
+      var panel = document.createElement("form");
+      panel.className = "wa-consent-panel";
+      panel.hidden = true;
+      panel.innerHTML = '<p>Al iniciar el chat aceptas la Política de Tratamiento de Datos Personales.</p><label><input name="acepta_datos" type="checkbox" required> Acepto la <a href="ge-po-004-politica-tratamiento-datos-personales-v4.pdf" target="_blank" rel="noopener">Política de Datos GE-PO-004 v4</a>.</label><button type="submit">Abrir WhatsApp</button>';
+      a.insertAdjacentElement("afterend", panel);
+      a.setAttribute("aria-expanded", "false");
+      a.setAttribute("aria-controls", "wa-consent-panel");
+      panel.id = "wa-consent-panel";
+      a.addEventListener("click", function (e) {
+        e.preventDefault();
+        panel.hidden = !panel.hidden;
+        a.setAttribute("aria-expanded", panel.hidden ? "false" : "true");
+        if (!panel.hidden) panel.querySelector("input").focus();
+      });
+      panel.addEventListener("submit", function (e) {
+        e.preventDefault();
+        window.open(a.href, "_blank", "noopener");
+        panel.hidden = true;
+        a.setAttribute("aria-expanded", "false");
+      });
+      document.addEventListener("keydown", function (e) {
+        if (e.key === "Escape" && !panel.hidden) {
+          panel.hidden = true;
+          a.setAttribute("aria-expanded", "false");
+          a.focus();
+        }
+      });
+    } else if (!(a.nextElementSibling && a.nextElementSibling.classList.contains("wa-legal-note"))) {
+      var nota = document.createElement("small");
+      nota.className = "wa-legal-note";
+      nota.textContent = "Al iniciar el chat aceptas la Política de Tratamiento de Datos Personales.";
+      a.insertAdjacentElement("afterend", nota);
+    }
   });
 })();
 
@@ -101,10 +136,19 @@ const WA_MENSAJE = "Hola, quiero cotizar un transporte de carga con LOR ENVIOS S
       var m = "Hola, quiero cotizar un transporte de carga con LOR ENVIOS S.A.S.\n" +
         (g("nombre") ? "Nombre: " + g("nombre") + "\n" : "") +
         "Origen: " + g("origen") + "\nDestino: " + g("destino") + "\nTipo de carga: " + g("carga") +
-        (g("detalles") ? "\nDetalles: " + g("detalles") : "");
+        (g("detalles") ? "\nDetalles: " + g("detalles") : "") +
+        "\n\n" + WA_ACEPTACION;
       window.open("https://wa.me/" + WA_NUMBER + "?text=" + encodeURIComponent(m), "_blank", "noopener");
     });
   }
+
+  document.querySelectorAll(".vacante-wa-form").forEach(function (form) {
+    form.addEventListener("submit", function (e) {
+      e.preventDefault();
+      var mensaje = form.getAttribute("data-wa-message") + "\n\n" + WA_ACEPTACION;
+      window.open("https://wa.me/573188432041?text=" + encodeURIComponent(mensaje), "_blank", "noopener");
+    });
+  });
 })();
 
 (function () {
@@ -152,7 +196,7 @@ const WA_MENSAJE = "Hola, quiero cotizar un transporte de carga con LOR ENVIOS S
   svg.querySelectorAll(".node").forEach(function (n) {
     var c = n.querySelector("circle.dot"); pos[n.getAttribute("data-city")] = [+c.getAttribute("cx"), +c.getAttribute("cy")];
   });
-  var wa = function (txt) { return /^\d{11,15}$/.test(WA_NUMBER) ? "https://wa.me/" + WA_NUMBER + "?text=" + encodeURIComponent(txt) : "contacto.html"; };
+  var wa = function (txt) { return /^\d{11,15}$/.test(WA_NUMBER) ? "https://wa.me/" + WA_NUMBER + "?text=" + encodeURIComponent(txt + "\n\n" + WA_ACEPTACION) : "contacto.html"; };
   var abrir = function (a, url) { a.href = url; a.target = "_blank"; a.rel = "noopener"; };
 
   var hc = (location.hash || "").slice(1);

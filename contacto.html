@@ -39,6 +39,10 @@ footer .regulation p{margin:.35rem 0 0}
 .vacante-actions .btn{margin:0}
 .vacante-actions .btn.wa{background:var(--brand);border-color:var(--brand);color:#fff}
 .vacante-actions .btn.wa:hover{filter:brightness(1.1)}
+.vacante-wa-form{display:grid;gap:.55rem}
+.vacante-consent{display:flex;align-items:flex-start;gap:.45rem;color:var(--muted);font-size:.78rem;line-height:1.35}
+.vacante-consent input{width:1rem;height:1rem;margin:.12rem 0 0;flex:none}
+.vacante-consent a{color:var(--blue)}
 .vacante-card .vacante-secondary{border:1px solid #A9C0FF;border-radius:4px;background:#fff;color:#1034A6;text-decoration:none;font-weight:600}
 .vacante-card .vacante-secondary:hover{background:#EAF0FF}
 .vacante-note{margin-top:1.5rem;color:var(--muted);font-size:.9rem;text-align:center}
@@ -103,6 +107,7 @@ footer .regulation p{margin:.35rem 0 0}
           <label>Ciudad de destino<input name="destino" required></label>
           <label>Tipo de carga<select name="carga" required><option value="" disabled selected>Elige una opción</option><option>Carga seca</option><option>Electrodomésticos</option><option>Perecederos / refrigerada</option><option>Otra</option></select></label>
           <label class="full">Detalles (opcional)<textarea name="detalles" placeholder="Peso aproximado, volumen, fecha deseada…"></textarea></label>
+          <label class="full consent"><input name="acepta_datos" type="checkbox" required> Acepto la <a href="ge-po-004-politica-tratamiento-datos-personales-v4.pdf" target="_blank" rel="noopener">Política de Tratamiento de Datos Personales (GE-PO-004 v4)</a>.</label>
           <div class="full"><button class="btn wa" type="submit"><svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>Enviar por WhatsApp</button></div>
         </form>
         </div>
@@ -117,10 +122,11 @@ footer .regulation p{margin:.35rem 0 0}
           <h3>Administrativo</h3>
           <p>Facturación, documentos, pagos y asuntos administrativos.</p>
           <a href="mailto:directoraadmon.lorenvios@gmail.com">directoraadmon.lorenvios@gmail.com</a>
-          <a href="https://wa.me/573184936998" target="_blank" rel="noopener">+57 318 493 6998</a>
+          <a href="https://wa.me/573184936998?text=Hola%2C%20quiero%20contactar%20a%20LOR%20ENVIOS%20S.A.S.%0A%0AAcepto%20Pol%C3%ADtica%20de%20Datos%20GE-PO-004%20v4" target="_blank" rel="noopener">+57 318 493 6998</a>
           <span class="channel-label">Auxiliar Administrativo</span>
           <a href="mailto:auxiliaradmon.lorenvios@gmail.com">auxiliaradmon.lorenvios@gmail.com</a>
-          <a href="https://wa.me/573115339727" target="_blank" rel="noopener">+57 311 533 9727</a>
+          <a href="https://wa.me/573115339727?text=Hola%2C%20quiero%20contactar%20a%20LOR%20ENVIOS%20S.A.S.%0A%0AAcepto%20Pol%C3%ADtica%20de%20Datos%20GE-PO-004%20v4" target="_blank" rel="noopener">+57 311 533 9727</a>
+          <small class="wa-legal-note">Al iniciar el chat aceptas la Política de Tratamiento de Datos Personales.</small>
         </article>
         <article class="channel-card operaciones">
           <h3>Operaciones</h3>
@@ -156,9 +162,13 @@ footer .regulation p{margin:.35rem 0 0}
             <li>Conocimiento de direcciones.</li>
           </ul>
           <div class="vacante-actions">
-            <a class="btn wa" href="https://wa.me/573188432041?text=Hola%2C%20quiero%20postularme%20a%20la%20vacante%20de%20Conductor." target="_blank" rel="noopener">Postularme por WhatsApp</a>
-            <a class="vacante-secondary" href="mailto:selecciontalentohumano.lor@gmail.com?subject=Postulaci%C3%B3n%20-%20Vacante%20Conductor">Correo</a>
+            <form class="vacante-wa-form" data-wa-message="Hola, quiero postularme a la vacante de Conductor.">
+              <label class="vacante-consent"><input name="acepta_datos" type="checkbox" required> Acepto la <a href="ge-po-004-politica-tratamiento-datos-personales-v4.pdf" target="_blank" rel="noopener">Política de Datos GE-PO-004 v4</a>.</label>
+              <button class="btn wa" type="submit">Postularme por WhatsApp</button>
+            </form>
+            <a class="vacante-secondary" href="mailto:selecciontalentohumano.lor@gmail.com?subject=Postulaci%C3%B3n%20-%20Vacante%20Conductor&amp;body=Acepto%20Pol%C3%ADtica%20de%20Datos%20GE-PO-004%20v4">Correo</a>
           </div>
+          <small class="wa-legal-note">Al iniciar el chat aceptas la Política de Tratamiento de Datos Personales.</small>
         </article>
         <article class="vacante-card">
           <span class="vacante-tag">Vacante disponible</span>
@@ -171,12 +181,17 @@ footer .regulation p{margin:.35rem 0 0}
             <li>Experiencia mínima de 6 meses en cargos relacionados.</li>
           </ul>
           <div class="vacante-actions">
-            <a class="btn wa" href="https://wa.me/573188432041?text=Hola%2C%20quiero%20postularme%20a%20la%20vacante%20de%20Auxiliar%20de%20cargue%20y%20descargue." target="_blank" rel="noopener">Postularme por WhatsApp</a>
-            <a class="vacante-secondary" href="mailto:selecciontalentohumano.lor@gmail.com?subject=Postulaci%C3%B3n%20-%20Auxiliar%20de%20cargue%20y%20descargue">Correo</a>
+            <form class="vacante-wa-form" data-wa-message="Hola, quiero postularme a la vacante de Auxiliar de cargue y descargue.">
+              <label class="vacante-consent"><input name="acepta_datos" type="checkbox" required> Acepto la <a href="ge-po-004-politica-tratamiento-datos-personales-v4.pdf" target="_blank" rel="noopener">Política de Datos GE-PO-004 v4</a>.</label>
+              <button class="btn wa" type="submit">Postularme por WhatsApp</button>
+            </form>
+            <a class="vacante-secondary" href="mailto:selecciontalentohumano.lor@gmail.com?subject=Postulaci%C3%B3n%20-%20Auxiliar%20de%20cargue%20y%20descargue&amp;body=Acepto%20Pol%C3%ADtica%20de%20Datos%20GE-PO-004%20v4">Correo</a>
           </div>
+          <small class="wa-legal-note">Al iniciar el chat aceptas la Política de Tratamiento de Datos Personales.</small>
         </article>
       </div>
-      <p class="vacante-contact">¿Tienes preguntas? Escríbenos al <a href="https://wa.me/573188432041" target="_blank" rel="noopener">WhatsApp +57 318 843 2041</a> o al correo <a href="mailto:selecciontalentohumano.lor@gmail.com">selecciontalentohumano.lor@gmail.com</a>.</p>
+      <p class="vacante-contact">¿Tienes preguntas? Escríbenos al <a href="https://wa.me/573188432041?text=Hola%2C%20quiero%20informaci%C3%B3n%20sobre%20las%20vacantes.%0A%0AAcepto%20Pol%C3%ADtica%20de%20Datos%20GE-PO-004%20v4" target="_blank" rel="noopener">WhatsApp +57 318 843 2041</a> o al correo <a href="mailto:selecciontalentohumano.lor@gmail.com">selecciontalentohumano.lor@gmail.com</a>.</p>
+      <small class="wa-legal-note">Al iniciar el chat aceptas la Política de Tratamiento de Datos Personales.</small>
     </div>
   </section>
 </main>
@@ -184,6 +199,7 @@ footer .regulation p{margin:.35rem 0 0}
 <footer>
   <div class="wrap">
     <div class="footer-meta"><span>© 2026 LOR ENVIOS S.A.S. Todos los derechos reservados.</span><span>NIT 901.433.939-7</span></div>
+    <div class="footer-links"><a href="terminos.html">Términos y Condiciones</a><span aria-hidden="true">·</span><a href="ge-po-004-politica-tratamiento-datos-personales-v4.pdf" target="_blank" rel="noopener">Política de Tratamiento de Datos Personales</a></div>
     <div class="regulation"><strong>Villavicencio, Meta – Colombia</strong><p>Empresa de transporte terrestre automotor de carga habilitada por el Ministerio de Transporte mediante <strong>Resolución No. 20213040000175 del 04 de enero de 2021</strong>. Sujeta a inspección, vigilancia y control de la <strong>Superintendencia de Transporte</strong>.</p></div>
     <div class="footer-credit">By: Felipe Espejo Naffah - Aprendiz SENA</div>
   </div>

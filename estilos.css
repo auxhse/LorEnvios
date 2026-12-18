@@ -261,6 +261,19 @@ dialog.lb button{position:absolute;top:-2.8rem;right:0;background:none;border:2p
 .quote-box input:focus,.quote-box select:focus,.quote-box textarea:focus{border-color:var(--blue);outline:none}
 .quote-box textarea{min-height:110px;resize:vertical}
 .quote-box .small{font-size:.9rem;color:var(--muted)}
+.quote-box .consent{display:flex;align-items:flex-start;gap:.55rem;font-size:.9rem;font-weight:500;color:var(--muted)}
+.quote-box .consent input{width:1.1rem;height:1.1rem;margin:.15rem 0 0;flex:none}
+.quote-box .consent a{color:var(--blue)}
+.wa-legal-note{display:block;margin-top:.35rem;color:var(--muted);font-size:.78rem;line-height:1.35}
+.cta .wa-legal-note{flex-basis:100%;margin-top:-.35rem;color:rgba(255,255,255,.82)}
+.wa-consent-panel{position:fixed;right:1rem;bottom:calc(4.65rem + env(safe-area-inset-bottom,0px));z-index:9;width:min(290px,calc(100vw - 2rem));padding:1rem;border:1px solid var(--line);border-radius:6px;background:var(--bg);color:var(--ink);box-shadow:0 12px 30px rgba(0,0,0,.28)}
+.wa-consent-panel p{margin:0 0 .75rem;color:var(--muted);font-size:.82rem;line-height:1.35}
+.wa-consent-panel label{display:flex;align-items:flex-start;gap:.55rem;font-size:.82rem;line-height:1.35}
+.wa-consent-panel input{width:1.1rem;height:1.1rem;margin:.12rem 0 0;flex:none}
+.wa-consent-panel a{color:var(--blue)}
+.wa-consent-panel button{width:100%;margin-top:.85rem;padding:.65rem .9rem;border:0;border-radius:4px;background:#0E7C66;color:#fff;font:600 .9rem var(--body);cursor:pointer}
+.wa-consent-panel button:hover{filter:brightness(1.1)}
+@media(max-width:480px){.wa-consent-panel{right:.5rem;width:calc(100vw - 1rem)}}
 @media(max-width:820px){.map-grid{grid-template-columns:1fr}}
 @media(max-width:620px){.stats .wrap,.quote-box form{grid-template-columns:1fr}}
 @media(prefers-reduced-motion:reduce){.route{animation:none}.reveal{opacity:1;transform:none;transition:none}.btn,.service,.photos figure img{transition:none}}
@@ -368,6 +381,8 @@ footer .footer-meta{display:flex;justify-content:space-between;gap:.75rem 1.5rem
 footer .footer-credit{margin-top:.25rem;padding-top:1rem;border-top:1px solid rgba(255,255,255,.18);text-align:center;font-size:.78rem;letter-spacing:.04em;opacity:.72}
 footer .regulation{max-width:850px;margin:0 auto;font-size:.82rem;line-height:1.55}
 footer .regulation p{margin:.35rem 0 0}
+footer .footer-links{flex-basis:100%;grid-column:1/-1;text-align:center;font-size:.82rem}
+footer .footer-links a{color:inherit;text-decoration:underline;text-underline-offset:.18em}
 @media(max-width:620px){footer .footer-meta{justify-content:center}}
 
 .about-intro{padding:3.5rem 0;background:var(--surface)}
